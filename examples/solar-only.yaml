@@ -1,0 +1,25 @@
+# Solar-only example: no battery, no non-solar export.
+# Replace entity IDs; both counters must be lifetime kWh from the same start date.
+# Rates are illustrative historical average GBP/kWh, NOT current tariff recommendations.
+- sensor:
+    - name: Solar Export Income So Far
+      unique_id: solar_investment_export_income
+      unit_of_measurement: "GBP"
+      availability: >
+        {{ is_number(states('sensor.your_lifetime_export_kwh'))
+           and states('sensor.your_lifetime_export_kwh') | float(0) >= 0 }}
+      state: >
+        {% set rate = 0.15 %}
+        {{ (states('sensor.your_lifetime_export_kwh') | float(0) * rate) | round(2) }}
+    - name: Solar Electricity Savings So Far
+      unique_id: solar_investment_electricity_savings
+      unit_of_measurement: "GBP"
+      availability: >
+        {% set g = states('sensor.your_lifetime_generation_kwh') %}
+        {% set e = states('sensor.your_lifetime_export_kwh') %}
+        {{ is_number(g) and is_number(e) and g | float(0) >= e | float(0) >= 0 }}
+      state: >
+        {% set rate = 0.25 %}
+        {% set g = states('sensor.your_lifetime_generation_kwh') | float(0) %}
+        {% set e = states('sensor.your_lifetime_export_kwh') | float(0) %}
+        {{ ((g - e) * rate) | round(2) }}
