@@ -62,6 +62,18 @@ Replace the example entity IDs with your own. The supplied sensor examples norma
 
 In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Download the card, refresh your browser, then add Solar Investment & Payback from the dashboard card picker. Configure the installation details and financial entities in the visual editor. Both manual installation and HACS custom repository installation have been tested. Do not load both manual and HACS copies simultaneously.
 
+## Selecting sensors in the visual editor
+
+Each entity selector has two controls: a search box and a dropdown underneath it.
+
+1. Type part of the entity ID or friendly name into the search box (for example, `solar_export_income`).
+2. Click the dropdown directly below the search box (initially labelled **None**).
+3. Select the correct sensor from the filtered list. Typing into the search box alone does not select a sensor.
+4. Repeat for lifetime electricity savings and, optionally, lifetime solar generation and live solar power.
+5. Check the live preview and save the card.
+
+If a financial category does not apply, leave the dropdown at None and configure its manual balance under Historical starting balances.
+
 ## Troubleshooting
 
 - Card not found: check the JavaScript module resource, file name and browser cache.
