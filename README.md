@@ -20,9 +20,13 @@ Enter the total installation cost and installation date. Select cumulative monet
 
 Optional: lifetime solar generation and live solar power.
 
-## Manual installation (once the JavaScript file is available)
+## Sensor creation guide
 
-Copy `solar-investment-payback-card.js` to `/config/www/`. In Home Assistant, go to Settings → Dashboards → Resources and add `/local/solar-investment-payback-card.js` as a JavaScript module. Refresh the browser and add the card using the visual editor or manual YAML.
+If you do not already have suitable financial sensors, follow the [step-by-step setup guide](examples/README.md). It includes copy-and-paste YAML for solar-only systems, existing financial sensors, and solar-and-battery systems, plus a manual-balance option. The examples require your own source entities and validation against your bills.
+
+## Manual installation
+
+Download [`solar-investment-payback-card.js`](solar-investment-payback-card.js) and copy it to `/config/www/`. In Home Assistant, go to Settings → Dashboards → Resources and add `/local/solar-investment-payback-card.js` as a JavaScript module. Refresh the browser and add the card using the visual editor or manual YAML.
 
 ```yaml
 type: custom:solar-investment-payback-card
@@ -36,7 +40,19 @@ generation_entity: sensor.solar_lifetime_generated
 power_entity: sensor.solar_power
 ```
 
-Replace the example entity IDs with your own.
+Replace the example entity IDs with your own. The supplied sensor examples normally create `sensor.solar_electricity_savings_so_far` for electricity savings; select that entity if using those examples.
+
+## HACS custom repository (development testing)
+
+In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Installation through HACS has not yet been verified; manual installation is the tested route. Do not load both manual and HACS copies simultaneously.
+
+## Troubleshooting
+
+- Card not found: check the JavaScript module resource, file name and browser cache.
+- Configuration notice: verify installation cost, date, selected financial entities and their numeric states in Developer Tools → States.
+- No export payments: select None for export income, enable manual export income and enter zero.
+- Unexpected totals: check currency units, counter resets, historical offsets and double counting.
+- Net benefit panel missing: it appears only after full recovery and when enabled under Visible information.
 
 ## Financial calculations
 
