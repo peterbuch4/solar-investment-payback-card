@@ -2,7 +2,7 @@
 
 A custom Home Assistant dashboard card for tracking solar investment, electricity savings, export income, estimated payback and return on investment.
 
-**Status:** Development version 0.4.1, tested locally on desktop Safari and iPhone. The public installation package is being prepared; not yet released through HACS.
+**Status:** Development version 0.4.1, tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
 
 ## Screenshots
 
@@ -58,9 +58,9 @@ power_entity: sensor.solar_power
 
 Replace the example entity IDs with your own. The supplied sensor examples normally create `sensor.solar_electricity_savings_so_far` for electricity savings; select that entity if using those examples.
 
-## HACS custom repository (development testing)
+## HACS custom repository
 
-In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Installation through HACS has not yet been verified; manual installation is the tested route. Do not load both manual and HACS copies simultaneously.
+In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Download the card, refresh your browser, then add Solar Investment & Payback from the dashboard card picker. Configure the installation details and financial entities in the visual editor. Both manual installation and HACS custom repository installation have been tested. Do not load both manual and HACS copies simultaneously.
 
 ## Troubleshooting
 
