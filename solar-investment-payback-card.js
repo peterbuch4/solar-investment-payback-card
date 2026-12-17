@@ -1,6 +1,6 @@
 
 const TAG = 'solar-investment-payback-card';
-const VERSION = '0.4.1';
+const VERSION = '0.4.2';
 
 const defaults = {
   title: 'Solar Investment & Payback',
@@ -1134,7 +1134,7 @@ class SolarInvestmentEditor extends HTMLElement {
 
     return `
 
-      <option value="">None</option>
+      <option value="">${current ? 'None (clear selection)' : 'Select an entity…'}</option>
 
       ${matches.map(id => {
 
@@ -1227,9 +1227,14 @@ class SolarInvestmentEditor extends HTMLElement {
 
         </div>
 
+        <div class="entity-hint" id="hint-${key}">
+          Search for your sensor, then select it from the dropdown below.
+        </div>
+
         <select
           data-key="${key}"
-          aria-label="${esc(label)}">
+          aria-label="${esc(label)}"
+          aria-describedby="hint-${key}">
 
           ${this.entityOptions(
             key,
@@ -1379,6 +1384,13 @@ class SolarInvestmentEditor extends HTMLElement {
 
         .search-wrap input {
           padding-left: 35px;
+        }
+
+        .entity-hint {
+          margin-top: 6px;
+          font-size: 12px;
+          line-height: 1.4;
+          color: var(--secondary-text-color, #888);
         }
 
         .selected-entity {
