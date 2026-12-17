@@ -2,7 +2,7 @@
 
 A custom Home Assistant dashboard card for tracking solar investment, electricity savings, export income, estimated payback and return on investment.
 
-**Status:** Development version 0.4.1, tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
+**Status:** Development version 0.4.2, tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
 
 ## Screenshots
 
@@ -67,18 +67,18 @@ In HACS, open the custom repositories menu and add `https://github.com/peterbuch
 Each entity selector has two controls: a search box and a dropdown underneath it.
 
 1. Type part of the entity ID or friendly name into the search box (for example, `solar_export_income`).
-2. Click the dropdown directly below the search box (initially labelled **None**).
+2. Click the dropdown directly below the search box (initially labelled **Select an entity…**).
 3. Select the correct sensor from the filtered list. Typing into the search box alone does not select a sensor.
 4. Repeat for lifetime electricity savings and, optionally, lifetime solar generation and live solar power.
 5. Check the live preview and save the card.
 
-If a financial category does not apply, leave the dropdown at None and configure its manual balance under Historical starting balances.
+If a financial category does not apply, leave the dropdown unselected (or choose None to clear it) and configure its manual balance under Historical starting balances.
 
 ## Troubleshooting
 
 - Card not found: check the JavaScript module resource, file name and browser cache.
 - Configuration notice: verify installation cost, date, selected financial entities and their numeric states in Developer Tools → States.
-- No export payments: select None for export income, enable manual export income and enter zero.
+- No export payments: leave export income unselected, enable manual export income and enter zero.
 - Unexpected totals: check currency units, counter resets, historical offsets and double counting.
 - Net benefit panel missing: it appears only after full recovery and when enabled under Visible information.
 
