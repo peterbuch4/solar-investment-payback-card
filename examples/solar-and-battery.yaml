@@ -1,0 +1,23 @@
+# Solar + battery: cost-comparison example.
+# Requires three cumulative financial source sensors that YOU supply.
+# All cover the same period and use major currency units.
+# Benchmark = estimated electricity cost without the system.
+# Actual cost = actual import expenditure (including battery charging), before export credits.
+# Use the same treatment of standing charges, taxes and other costs in both totals.
+# This is not a universal battery savings calculator.
+- sensor:
+    - name: Solar Export Income So Far
+      unique_id: solar_investment_export_income
+      unit_of_measurement: "GBP"
+      availability: "{{ is_number(states('sensor.your_cumulative_export_income')) }}"
+      state: "{{ states('sensor.your_cumulative_export_income') | float(0) | round(2) }}"
+    - name: Solar Electricity Savings So Far
+      unique_id: solar_investment_electricity_savings
+      unit_of_measurement: "GBP"
+      availability: >
+        {{ is_number(states('sensor.your_cumulative_baseline_cost'))
+           and is_number(states('sensor.your_cumulative_actual_import_cost')) }}
+      state: >
+        {% set baseline = states('sensor.your_cumulative_baseline_cost') | float(0) %}
+        {% set actual = states('sensor.your_cumulative_actual_import_cost') | float(0) %}
+        {{ (baseline - actual) | round(2) }}
