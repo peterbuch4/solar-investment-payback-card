@@ -1,6 +1,6 @@
 
 const TAG = 'solar-investment-payback-card';
-const VERSION = '0.4.2';
+const VERSION = '1.0.0';
 
 const defaults = {
   title: 'Solar Investment & Payback',
