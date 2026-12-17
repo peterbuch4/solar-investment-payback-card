@@ -2,7 +2,7 @@
 
 A custom Home Assistant dashboard card for tracking solar investment, electricity savings, export income, estimated payback and return on investment.
 
-**Status:** Development version 0.4.2, tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
+**Status:** Version 1.0.0 (release preparation), tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
 
 ## Screenshots
 
@@ -38,7 +38,7 @@ Optional: lifetime solar generation and live solar power.
 
 ## Sensor creation guide
 
-If you do not already have suitable financial sensors, follow the [step-by-step setup guide](examples/README.md). It includes copy-and-paste YAML for solar-only systems, existing financial sensors, and solar-and-battery systems, plus a manual-balance option. The examples require your own source entities and validation against your bills.
+If you do not already have suitable financial sensors, follow the [step-by-step setup guide](examples/README.md). It includes copy-and-paste YAML for solar-only systems, existing financial sensors, and solar-and-battery systems, plus a manual-balance option. The examples require your own source entities and validation against your bills. Their calculations and availability checks have been tested with simulated data using Jinja; they have not been tested in a live Home Assistant installation.
 
 ## Manual installation
 
@@ -51,7 +51,7 @@ currency: GBP
 installation_cost: 7000
 installation_date: "2025-03-06"
 export_income_entity: sensor.solar_export_income_so_far
-savings_entity: sensor.solar_self_use_savings_so_far
+savings_entity: sensor.solar_electricity_savings_so_far
 generation_entity: sensor.solar_lifetime_generated
 power_entity: sensor.solar_power
 ```
