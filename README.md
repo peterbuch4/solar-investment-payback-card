@@ -4,6 +4,22 @@ A custom Home Assistant dashboard card for tracking solar investment, electricit
 
 **Status:** Development version 0.4.1, tested locally on desktop Safari and iPhone. The public installation package is being prepared; not yet released through HACS.
 
+## Screenshots
+
+Examples from a working Home Assistant installation. The fully recovered example uses a temporary test installation cost.
+
+| Investment recovery | After payback |
+| --- | --- |
+| <img src="investment-overview.png" alt="Solar investment recovery card" width="380"> | <img src="investment-recovered.png" alt="Fully recovered investment with net benefit and ROI" width="380"> |
+
+### Visual configuration editor
+
+<img src="visual-editor.png" alt="Visual card editor with configurable appearance and columns" width="850">
+
+### Mobile layout
+
+<img src="mobile-layout.png" alt="Solar investment card on iPhone" width="340">
+
 ## Features
 
 - Investment recovery progress bar
