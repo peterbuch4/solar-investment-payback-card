@@ -1,0 +1,14 @@
+# Optional aliases for existing cumulative financial sensors.
+# If suitable sensors already exist, select them directly instead.
+# Replace placeholder IDs and currency. Values must be in major currency units.
+- sensor:
+    - name: Solar Export Income So Far
+      unique_id: solar_investment_export_income
+      unit_of_measurement: "GBP"
+      availability: "{{ is_number(states('sensor.your_cumulative_export_income')) }}"
+      state: "{{ states('sensor.your_cumulative_export_income') | float(0) | round(2) }}"
+    - name: Solar Electricity Savings So Far
+      unique_id: solar_investment_electricity_savings
+      unit_of_measurement: "GBP"
+      availability: "{{ is_number(states('sensor.your_cumulative_electricity_savings')) }}"
+      state: "{{ states('sensor.your_cumulative_electricity_savings') | float(0) | round(2) }}"
