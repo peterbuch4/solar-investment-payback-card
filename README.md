@@ -58,7 +58,11 @@ power_entity: sensor.solar_power
 
 Replace the example entity IDs with your own. The supplied sensor examples normally create `sensor.solar_electricity_savings_so_far` for electricity savings; select that entity if using those examples.
 
-## HACS custom repository
+## Install via Home Assistant Marketplace (HACS custom repository)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=peterbuch4&repository=solar-investment-payback-card&category=plugin)
+
+Use the Marketplace button above to open this custom Dashboard repository directly in Home Assistant, or follow the manual HACS steps below.
 
 In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Download the card, refresh your browser, then add Solar Investment & Payback from the dashboard card picker. Configure the installation details and financial entities in the visual editor. Both manual installation and HACS custom repository installation have been tested. Do not load both manual and HACS copies simultaneously.
 
