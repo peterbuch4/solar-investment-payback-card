@@ -1,6 +1,6 @@
 
 const TAG = 'solar-investment-payback-card';
-const VERSION = '1.0.0';
+const VERSION = '1.0.2';
 
 const defaults = {
   title: 'Solar Investment & Payback',
@@ -158,6 +158,67 @@ function calculate(cost, income, savings, date) {
     netBenefit,
     roi
   };
+}
+
+
+function patchSolarMarkup(root, markup) {
+  if (!root.__stableMarkupCache) {
+    Object.defineProperty(root, '__stableMarkupCache', { value: { html: null }, configurable: true });
+  }
+  const cache = root.__stableMarkupCache;
+  if (cache.html === markup) return;
+  const template = document.createElement('template');
+  template.innerHTML = markup;
+  const sameKind = (a, b) => a && b && a.nodeType === b.nodeType &&
+    (a.nodeType !== 1 || (a.localName === b.localName && a.namespaceURI === b.namespaceURI));
+  function syncNode(current, desired) {
+    if (current.nodeType !== 1) {
+      if (current.nodeValue !== desired.nodeValue) current.nodeValue = desired.nodeValue;
+      return;
+    }
+    for (const attr of Array.from(current.attributes)) {
+      // Native details is user-controlled; HA custom elements may own extra attributes.
+      if ((current.localName === 'details' && attr.name === 'open') ||
+          (current.localName.includes('-') && !desired.hasAttributeNS(attr.namespaceURI, attr.localName))) continue;
+      if (!desired.hasAttributeNS(attr.namespaceURI, attr.localName)) {
+        current.removeAttributeNS(attr.namespaceURI, attr.localName);
+      }
+    }
+    for (const attr of Array.from(desired.attributes)) {
+      if (current.getAttributeNS(attr.namespaceURI, attr.localName) !== attr.value) {
+        current.setAttributeNS(attr.namespaceURI, attr.name, attr.value);
+      }
+    }
+    syncChildren(current, desired);
+  }
+  function syncChildren(current, desired) {
+    const children = Array.from(desired.childNodes);
+    let node = current.firstChild;
+    for (const next of children) {
+      if (sameKind(node, next)) {
+        syncNode(node, next);
+        node = node.nextSibling;
+      } else {
+        // Reuse a later matching node (for example an open Predbat details panel).
+        let match = node;
+        while (match && !sameKind(match, next)) match = match.nextSibling;
+        if (match) {
+          current.insertBefore(match, node);
+          syncNode(match, next);
+          node = match.nextSibling;
+        } else {
+          current.insertBefore(next.cloneNode(true), node);
+        }
+      }
+    }
+    while (node) {
+      const following = node.nextSibling;
+      node.remove();
+      node = following;
+    }
+  }
+  syncChildren(root, template.content);
+  cache.html = markup;
 }
 
 class SolarInvestmentCard extends HTMLElement {
@@ -510,7 +571,7 @@ class SolarInvestmentCard extends HTMLElement {
       );
     }
 
-    this.shadowRoot.innerHTML = `
+    patchSolarMarkup(this.shadowRoot, `
 
       <style>
 
@@ -1054,7 +1115,7 @@ class SolarInvestmentCard extends HTMLElement {
 
       </ha-card>
 
-    `;
+    `);
   }
 }
 
@@ -1751,3 +1812,4 @@ console.info(
   'color:#ffbb54;background:#141a2e;font-weight:bold;',
   'color:#ffffff;background:#263348;'
 );
+
