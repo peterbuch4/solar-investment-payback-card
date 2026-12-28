@@ -2,7 +2,7 @@
 
 A custom Home Assistant dashboard card for tracking solar investment, electricity savings, export income, estimated payback and return on investment.
 
-**Status:** Version 1.0.0 (release preparation), tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
+**Status:** Tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
 
 ## Screenshots
 
@@ -10,15 +10,15 @@ Examples from a working Home Assistant installation. The fully recovered example
 
 | Investment recovery | After payback |
 | --- | --- |
-| <img src="investment-overview.png" alt="Solar investment recovery card" width="380"> | <img src="investment-recovered.png" alt="Fully recovered investment with net benefit and ROI" width="380"> |
+| ![Solar investment recovery card](https://raw.githubusercontent.com/peterbuch4/solar-investment-payback-card/main/investment-overview.png) | ![Fully recovered investment with net benefit and ROI](https://raw.githubusercontent.com/peterbuch4/solar-investment-payback-card/main/investment-recovered.png) |
 
 ### Visual configuration editor
 
-<img src="visual-editor.png" alt="Visual card editor with configurable appearance and columns" width="850">
+![Visual card editor with configurable appearance and columns](https://raw.githubusercontent.com/peterbuch4/solar-investment-payback-card/main/visual-editor.png)
 
 ### Mobile layout
 
-<img src="mobile-layout.png" alt="Solar investment card on iPhone" width="340">
+![Solar investment card on iPhone](https://raw.githubusercontent.com/peterbuch4/solar-investment-payback-card/main/mobile-layout.png)
 
 ## Features
 
