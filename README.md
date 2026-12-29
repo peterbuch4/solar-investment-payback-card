@@ -2,8 +2,6 @@
 
 A custom Home Assistant dashboard card for tracking solar investment, electricity savings, export income, estimated payback and return on investment.
 
-**Status:** Tested on desktop Safari and iPhone, including installation through HACS as a custom repository. Not yet listed in the HACS default catalogue.
-
 ## Screenshots
 
 Examples from a working Home Assistant installation. The fully recovered example uses a temporary test installation cost.
@@ -40,6 +38,19 @@ Optional: lifetime solar generation and live solar power.
 
 If you do not already have suitable financial sensors, follow the [step-by-step setup guide](examples/README.md). It includes copy-and-paste YAML for solar-only systems, existing financial sensors, and solar-and-battery systems, plus a manual-balance option. The examples require your own source entities and validation against your bills. Their calculations and availability checks have been tested with simulated data using Jinja; they have not been tested in a live Home Assistant installation.
 
+## Install via Home Assistant Marketplace (HACS)
+
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=peterbuch4&repository=solar-investment-payback-card&category=plugin)
+
+This repository is included in the default HACS catalogue. No custom repository needs to be added.
+
+1. Open Home Assistant Marketplace (HACS) and search for **Solar Investment & Payback Card**, or use the button above.
+2. Download the card and refresh your browser.
+3. Edit your dashboard and select **Add card → Solar Investment & Payback**.
+4. Configure the installation details and financial entities in the visual editor.
+
+Installation has been tested on desktop Safari and iPhone. Do not load both manual and HACS copies simultaneously.
+
 ## Manual installation
 
 Download [`solar-investment-payback-card.js`](solar-investment-payback-card.js) and copy it to `/config/www/`. In Home Assistant, go to Settings → Dashboards → Resources and add `/local/solar-investment-payback-card.js` as a JavaScript module. Refresh the browser and add the card using the visual editor or manual YAML.
@@ -57,14 +68,6 @@ power_entity: sensor.solar_power
 ```
 
 Replace the example entity IDs with your own. The supplied sensor examples normally create `sensor.solar_electricity_savings_so_far` for electricity savings; select that entity if using those examples.
-
-## Install via Home Assistant Marketplace (HACS custom repository)
-
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=peterbuch4&repository=solar-investment-payback-card&category=plugin)
-
-Use the Marketplace button above to open this custom Dashboard repository directly in Home Assistant, or follow the manual HACS steps below.
-
-In HACS, open the custom repositories menu and add `https://github.com/peterbuch4/solar-investment-payback-card` as a Dashboard repository. Download the card, refresh your browser, then add Solar Investment & Payback from the dashboard card picker. Configure the installation details and financial entities in the visual editor. Both manual installation and HACS custom repository installation have been tested. Do not load both manual and HACS copies simultaneously.
 
 ## Selecting sensors in the visual editor
 
